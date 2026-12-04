@@ -2,17 +2,19 @@ import asyncio
 import sys
 
 from loguru import logger
+from sql_app.models import SharePointSolutionDoc
 
+from app.refresh import refresh_by_sharepoint_id
 from app.sharepoint.file_fetcher import sync_sharepoint_files
+from app.ai.processing import process_documents
 
 
 async def main():
     logger.info("Running SharePoint sync")
-    files = await sync_sharepoint_files()
+    await sync_sharepoint_files()
 
-    if not files:
-        logger.info("No files require updating at this time. Exiting SPS.")
-        sys.exit(0)
+    logger.info("All done, enjoy the sync :)")
+
 
 
 if __name__ == "__main__":
