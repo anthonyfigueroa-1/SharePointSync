@@ -6,15 +6,19 @@ from pathlib import Path
 import httpx
 from azure.identity import InteractiveBrowserCredential
 from loguru import logger
+from sql_app.database import get_async_db
+from sqlalchemy import select
 
+from app.ai.processing import process_documents
 from app.config import settings
 from sql_app.models import SharePointSolutionDoc
 
 from app.httpx_client import create_sharepoint_client
+from app.refresh import refresh_by_sharepoint_id
 from app.sharepoint.models import Folder, Image
 
 
-async def sync_sharepoint_files() -> list[SharePointSolutionDoc] | None:
+async def sync_sharepoint_files() -> None:
     bearer_token = get_az_token()
 
     async with create_sharepoint_client(bearer_token) as client:
@@ -24,26 +28,58 @@ async def sync_sharepoint_files() -> list[SharePointSolutionDoc] | None:
 
         files = await grab_all_files(client, drive_id=drive_id, root_children=root_children)
 
-    # The below just checked if the updated_at time locally was < the cloud updated_at
-    # Let's just build this into the add/update for the database
-    # files = clean_redundant_files(files)
+        if not files:
+            return
+
+        # No reason to grab a files content if the file does not require updating
+        # We use the below function to check that
+        async with asyncio.TaskGroup() as tg:
+            task_results = [
+                tg.create_task(check_if_file_requires_updating(file)) for file in files
+            ]
+
+        files = [task.result() for task in task_results if task.result() is not None]
 
         if not files:
-            return None
+            logger.info("Looks like no files requiring updating at this time. Thumbs up to staying up-to-date.")
+            return
 
-        logger.info("Getting file contents from all files retrieved")
+        logger.info(f"Getting file contents from {len(files)} files")
         images = await get_file_contents(client, drive_id=drive_id, files=files)
 
     async with asyncio.TaskGroup() as tg:
-        for file in files:
-            tg.create_task(file.add_or_update_to_database())
+        task_results = [
+            tg.create_task(file.add_or_update_to_database()) for file in files
+        ]
 
-#    async with asyncio.TaskGroup() as tg:
-#        for image in images:
+    file_ids = [file_id.result() for file_id in task_results if file_id.result() is not None]
+
+    files = []
+
+    files = await refresh_by_sharepoint_id(file_ids)
+
+    sharepoint_ids = {file.sharepoint_id for file in files}
+
+    # We will get rid of images for SharePoint docs that do not require updating
+    cleaned_images = [image for image in images if image.sharepoint_id in sharepoint_ids]
+
+    await process_documents(documents=files, images=cleaned_images)
 
 
+async def check_if_file_requires_updating(file: SharePointSolutionDoc) -> SharePointSolutionDoc | None:
+    async with get_async_db() as db:
+        local_file = (await db.execute(
+            select(SharePointSolutionDoc)
+            .where(SharePointSolutionDoc.sharepoint_id == file.sharepoint_id)
+        )).scalar_one_or_none()
 
-    return files
+        if not local_file:
+            return SharePointSolutionDoc
+
+        if file.last_modified > local_file.last_modified:
+            return SharePointSolutionDoc
+
+        return None
 
 
 def get_az_token() -> str:
@@ -228,7 +264,7 @@ async def grab_all_files(
         folders_to_process = []
 
     logger.info(
-        f"Done grabbing all files from {settings.sharepoint_site_name} SharePoint Site"
+        f"Done grabbing files. Found {len(sharepoint_files)} in SharePoint Site '{settings.sharepoint_site_name}'"
     )
 
     return sharepoint_files
@@ -240,6 +276,7 @@ async def get_file_contents(
     drive_id: str,
     files: list[SharePointSolutionDoc]
 ) -> list[Image]:
+    task_results: list[asyncio.Task] = []
     all_images: list[dict] = []
     async with (
         asyncio.TaskGroup() as tg,
@@ -247,20 +284,23 @@ async def get_file_contents(
         # Need to switch over to /beta/ cause for some reason /v1.0/ requires an unkown authentication
         # and beta does not need different auth
         for file in files:
-            images = tg.create_task(file.grab_file_content(client, drive_id=drive_id))
+            result = tg.create_task(file.grab_file_content(client, drive_id=drive_id))
 
-            images = images.result()
+            task_results.append(result)
 
-            if images:
-                all_images.extend(images)
+    for result in task_results:
+        images = result.result()
 
-        images = []
-        image_models = []
-        if all_images:
-            for image in all_images:
-                image_models.append(Image.model_validate(image))
+        if images:
+            all_images.extend(images)
 
-        return image_models
+    images = []
+    image_models = []
+    if all_images:
+        for image in all_images:
+            image_models.append(Image.model_validate(image))
+
+    return image_models
 
 
 def check_old_token() -> str | None:
@@ -286,7 +326,3 @@ def save_new_token(token: str, expires: int) -> None:
 
     with Path.open("./mstoken.json", "w") as file:
         json.dump(payload, file, indent=4)
-
-
-if __name__ == "__main__":
-    asyncio.run(get_and_save_sharepoint_files())
