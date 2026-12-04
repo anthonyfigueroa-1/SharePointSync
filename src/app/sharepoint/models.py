@@ -1,9 +1,10 @@
 import asyncio
+import re
 from loguru import logger
 
 import httpx
-from pydantic import BaseModel
-from typing import Self
+from pydantic import BaseModel 
+from typing import Literal, Self 
 from app.config import settings
 
 
@@ -63,5 +64,16 @@ class Folder(BaseModel):
 
 class Image(BaseModel):
     name: str
-    article_id: int
+    sharepoint_id: str
     image: bytes
+
+    def get_image_extension(self) -> Literal["png", "jpg", "jpeg", "gif", "webp"] | None:
+        supported_extension_types = ["png", "jpg", "jpeg", "gif", "webp"]
+        supported_types_string = "|".join(supported_extension_types)
+
+        match = re.search(rf"\.({supported_types_string})", self.name)
+
+        if match:
+            return match.group(1)
+
+        return None
