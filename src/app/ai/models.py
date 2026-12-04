@@ -1,8 +1,8 @@
-from os import stat
-from typing import Literal, Self
-from loguru import logger
-import openai
 import base64
+from typing import Literal, Self
+
+import openai
+from loguru import logger
 from pydantic import BaseModel
 
 
@@ -10,21 +10,29 @@ class ImageResponse(BaseModel):
     description: str
 
     @classmethod
-    async def process_image(cls, client: openai.AsyncOpenAI, *, image: bytes, image_extension: Literal["png", "jpeg", "jpg", "webp", "gif"] = "jpeg") -> Self | None:
+    async def process_image(
+        cls,
+        client: openai.AsyncOpenAI,
+        *,
+        image: bytes,
+        image_extension: Literal["png", "jpeg", "jpg", "webp", "gif"] = "jpeg",
+    ) -> Self | None:
         try:
             response = await client.responses.parse(
                 model="gpt-6-luna",
-                input=[{
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "input_image",
-                            "image_url": f"data:image/{image_extension};base64,{cls.encode_image(image)}",
-                        }
-                    ]
-                }],
+                input=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "input_image",
+                                "image_url": f"data:image/{image_extension};base64,{cls.encode_image(image)}",
+                            }
+                        ],
+                    }
+                ],
                 instructions="Provide a very detailed description of the image provided. Detailed where the description can explain everything in an image. Keep the descriptions to at most 2 paragraphs.",
-                text_format=cls
+                text_format=cls,
             )
 
         except openai.APIConnectionError as error:
@@ -54,11 +62,12 @@ class EmbeddingResponse(BaseModel):
     embedding: list[float]
 
     @classmethod
-    async def embed_text(cls, client: openai.AsyncOpenAI, *, text: str) -> Self | None:
+    async def embed_text(
+        cls, client: openai.AsyncOpenAI, *, text: str
+    ) -> Self | None:
         try:
             response = await client.embeddings.create(
-                model="text-embedding-3-small",
-                input=text
+                model="text-embedding-3-small", input=text
             )
 
         except openai.APIConnectionError as error:

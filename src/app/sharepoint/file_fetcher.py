@@ -7,12 +7,11 @@ import httpx
 from azure.identity import InteractiveBrowserCredential
 from loguru import logger
 from sql_app.database import get_async_db
+from sql_app.models import SharePointSolutionDoc
 from sqlalchemy import select
 
 from app.ai.processing import process_documents
 from app.config import settings
-from sql_app.models import SharePointSolutionDoc
-
 from app.httpx_client import create_sharepoint_client
 from app.refresh import refresh_by_sharepoint_id
 from app.sharepoint.models import Folder, Image
@@ -26,7 +25,9 @@ async def sync_sharepoint_files() -> None:
         drive_id = await get_drive_id(client, site_id=site_id)
         root_children = await get_root_children(client, drive_id=drive_id)
 
-        files = await grab_all_files(client, drive_id=drive_id, root_children=root_children)
+        files = await grab_all_files(
+            client, drive_id=drive_id, root_children=root_children
+        )
 
         if not files:
             return
@@ -35,24 +36,35 @@ async def sync_sharepoint_files() -> None:
         # We use the below function to check that
         async with asyncio.TaskGroup() as tg:
             task_results = [
-                tg.create_task(check_if_file_requires_updating(file)) for file in files
+                tg.create_task(check_if_file_requires_updating(file))
+                for file in files
             ]
 
-        files = [task.result() for task in task_results if task.result() is not None]
+        files = [
+            task.result() for task in task_results if task.result() is not None
+        ]
 
         if not files:
-            logger.info("Looks like no files requiring updating at this time. Thumbs up to staying up-to-date.")
+            logger.info(
+                "Looks like no files requiring updating at this time. Thumbs up to staying up-to-date."
+            )
             return
 
         logger.info(f"Getting file contents from {len(files)} files")
-        images = await get_file_contents(client, drive_id=drive_id, files=files)
+        images = await get_file_contents(
+            client, drive_id=drive_id, files=files
+        )
 
     async with asyncio.TaskGroup() as tg:
         task_results = [
             tg.create_task(file.add_or_update_to_database()) for file in files
         ]
 
-    file_ids = [file_id.result() for file_id in task_results if file_id.result() is not None]
+    file_ids = [
+        file_id.result()
+        for file_id in task_results
+        if file_id.result() is not None
+    ]
 
     files = []
 
@@ -61,17 +73,24 @@ async def sync_sharepoint_files() -> None:
     sharepoint_ids = {file.sharepoint_id for file in files}
 
     # We will get rid of images for SharePoint docs that do not require updating
-    cleaned_images = [image for image in images if image.sharepoint_id in sharepoint_ids]
+    cleaned_images = [
+        image for image in images if image.sharepoint_id in sharepoint_ids
+    ]
 
     await process_documents(documents=files, images=cleaned_images)
 
 
-async def check_if_file_requires_updating(file: SharePointSolutionDoc) -> SharePointSolutionDoc | None:
+async def check_if_file_requires_updating(
+    file: SharePointSolutionDoc,
+) -> SharePointSolutionDoc | None:
     async with get_async_db() as db:
-        local_file = (await db.execute(
-            select(SharePointSolutionDoc)
-            .where(SharePointSolutionDoc.sharepoint_id == file.sharepoint_id)
-        )).scalar_one_or_none()
+        local_file = (
+            await db.execute(
+                select(SharePointSolutionDoc).where(
+                    SharePointSolutionDoc.sharepoint_id == file.sharepoint_id
+                )
+            )
+        ).scalar_one_or_none()
 
         if not local_file:
             return SharePointSolutionDoc
@@ -170,7 +189,9 @@ async def get_drive_id(client: httpx.AsyncClient, site_id: str) -> str | None:
     return None
 
 
-async def get_root_children(client: httpx.AsyncClient, drive_id: str) -> dict | None:
+async def get_root_children(
+    client: httpx.AsyncClient, drive_id: str
+) -> dict | None:
     url = f"drives/{drive_id}{f'{settings.sharepoint_site_root_dir}' if settings.sharepoint_site_root_dir == '/root/children' else f'/root:{settings.sharepoint_site_root_dir}:/children'}"
 
     for _ in range(3):
@@ -209,8 +230,8 @@ async def grab_all_files(
     client: httpx.AsyncClient, drive_id: str, root_children: list[dict]
 ) -> list[SharePointSolutionDoc]:
     logger.info(
-            f"Getting all files from Drive ID {drive_id} located in SharePoint site {settings.sharepoint_site_name}"
-        )
+        f"Getting all files from Drive ID {drive_id} located in SharePoint site {settings.sharepoint_site_name}"
+    )
 
     sharepoint_files: list[SharePointSolutionDoc] = []
 
@@ -256,7 +277,9 @@ async def grab_all_files(
 
         # Now all folders grabbed from the current level will be checked and we will grab all items within them
         for folder in folders_to_process:
-            folder_children = await folder.get_nested_children(client, drive_id=drive_id)
+            folder_children = await folder.get_nested_children(
+                client, drive_id=drive_id
+            )
             if folder_children:
                 current_children.extend(folder_children)
 
@@ -274,7 +297,7 @@ async def get_file_contents(
     client: httpx.AsyncClient,
     *,
     drive_id: str,
-    files: list[SharePointSolutionDoc]
+    files: list[SharePointSolutionDoc],
 ) -> list[Image]:
     task_results: list[asyncio.Task] = []
     all_images: list[dict] = []
@@ -284,7 +307,9 @@ async def get_file_contents(
         # Need to switch over to /beta/ cause for some reason /v1.0/ requires an unkown authentication
         # and beta does not need different auth
         for file in files:
-            result = tg.create_task(file.grab_file_content(client, drive_id=drive_id))
+            result = tg.create_task(
+                file.grab_file_content(client, drive_id=drive_id)
+            )
 
             task_results.append(result)
 

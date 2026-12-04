@@ -1,10 +1,11 @@
 import asyncio
 import re
-from loguru import logger
+from typing import Literal, Self
 
 import httpx
-from pydantic import BaseModel 
-from typing import Literal, Self 
+from loguru import logger
+from pydantic import BaseModel
+
 from app.config import settings
 
 
@@ -14,19 +15,13 @@ class Folder(BaseModel):
 
     @classmethod
     def convert_from_json(cls, folder: dict) -> Self:
-        return cls(
-            id=folder.get("id"),
-            name=folder.get("name")
-        )
+        return cls(id=folder.get("id"), name=folder.get("name"))
 
     def to_dict(self) -> dict:
         return {"id": self.id, "type": "folder", "name": self.name}
 
     async def get_nested_children(
-        self,
-        client: httpx.AsyncClient,
-        *,
-        drive_id: str
+        self, client: httpx.AsyncClient, *, drive_id: str
     ) -> list[dict] | None:
         url = f"drives/{drive_id}/items/{self.id}/children"
 
@@ -67,7 +62,9 @@ class Image(BaseModel):
     sharepoint_id: str
     image: bytes
 
-    def get_image_extension(self) -> Literal["png", "jpg", "jpeg", "gif", "webp"] | None:
+    def get_image_extension(
+        self,
+    ) -> Literal["png", "jpg", "jpeg", "gif", "webp"] | None:
         supported_extension_types = ["png", "jpg", "jpeg", "gif", "webp"]
         supported_types_string = "|".join(supported_extension_types)
 

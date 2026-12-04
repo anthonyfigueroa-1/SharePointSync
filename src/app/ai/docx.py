@@ -5,12 +5,11 @@ import json
 import re
 from pathlib import Path
 
-from loguru import logger
-from openai import AsyncOpenAI
-
 from ai.client import client
 from ai.schemas import docx_schema
 from config import settings
+from loguru import logger
+from openai import AsyncOpenAI
 from sharepoint.sharepoint_models import File
 
 sem = asyncio.Semaphore(5)

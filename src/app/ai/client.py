@@ -1,5 +1,5 @@
-from openai import AsyncOpenAI
 import openai
+from openai import AsyncOpenAI
 
 from app.config import settings
 
