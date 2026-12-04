@@ -1,0 +1,33 @@
+0000000000000000000000000000000000000000 3bca6b7c848a6f0055af674575700ce0e16f6a39 Anthony Figueroa <afigueroa@eastwest.com> 1777330606 -0700	commit (initial): Initial commit
+3bca6b7c848a6f0055af674575700ce0e16f6a39 0000000000000000000000000000000000000000 Anthony Figueroa <afigueroa@eastwest.com> 1777330638 -0700	Branch: renamed refs/heads/main to refs/heads/main
+3bca6b7c848a6f0055af674575700ce0e16f6a39 3bca6b7c848a6f0055af674575700ce0e16f6a39 Anthony Figueroa <afigueroa@eastwest.com> 1777330638 -0700	Branch: renamed refs/heads/main to refs/heads/main
+3bca6b7c848a6f0055af674575700ce0e16f6a39 3bca6b7c848a6f0055af674575700ce0e16f6a39 Anthony Figueroa <afigueroa@eastwest.com> 1777330698 -0700	checkout: moving from main to development
+3bca6b7c848a6f0055af674575700ce0e16f6a39 98a5ec52a85877c6c9ada127bf7099be3390b95b Anthony Figueroa <afigueroa@eastwest.com> 1777330910 -0700	commit: Removing .py files in alembic
+98a5ec52a85877c6c9ada127bf7099be3390b95b 98a5ec52a85877c6c9ada127bf7099be3390b95b Anthony Figueroa <afigueroa@eastwest.com> 1777330956 -0700	checkout: moving from development to chore/alembic_in_readme_and_clean_up_repo
+98a5ec52a85877c6c9ada127bf7099be3390b95b 98a5ec52a85877c6c9ada127bf7099be3390b95b Anthony Figueroa <afigueroa@eastwest.com> 1777330987 -0700	checkout: moving from chore/alembic_in_readme_and_clean_up_repo to development
+98a5ec52a85877c6c9ada127bf7099be3390b95b 98a5ec52a85877c6c9ada127bf7099be3390b95b Anthony Figueroa <afigueroa@eastwest.com> 1777331345 -0700	checkout: moving from development to chore/add_alembic_instructions
+98a5ec52a85877c6c9ada127bf7099be3390b95b 5cb47fe78feb294d10c70d094a341f6213570481 Anthony Figueroa <afigueroa@eastwest.com> 1777331354 -0700	commit: Updating README to include instructions for Alembic to create table(s)
+5cb47fe78feb294d10c70d094a341f6213570481 98a5ec52a85877c6c9ada127bf7099be3390b95b Anthony Figueroa <afigueroa@eastwest.com> 1777331383 -0700	checkout: moving from chore/add_alembic_instructions to development
+98a5ec52a85877c6c9ada127bf7099be3390b95b 5cb47fe78feb294d10c70d094a341f6213570481 Anthony Figueroa <afigueroa@eastwest.com> 1777331390 -0700	merge chore/add_alembic_instructions: Fast-forward
+5cb47fe78feb294d10c70d094a341f6213570481 3bca6b7c848a6f0055af674575700ce0e16f6a39 Anthony Figueroa <afigueroa@eastwest.com> 1777331393 -0700	checkout: moving from development to main
+3bca6b7c848a6f0055af674575700ce0e16f6a39 5cb47fe78feb294d10c70d094a341f6213570481 Anthony Figueroa <afigueroa@eastwest.com> 1777331397 -0700	merge development: Fast-forward
+5cb47fe78feb294d10c70d094a341f6213570481 5cb47fe78feb294d10c70d094a341f6213570481 Anthony Figueroa <afigueroa@eastwest.com> 1781643187 -0700	checkout: moving from main to feature/adding_and_using_sql_app
+5cb47fe78feb294d10c70d094a341f6213570481 cc603b44dfa6060c113b9d758db85303b2502de6 Anthony Figueroa <afigueroa@eastwest.com> 1781643192 -0700	commit: Updating code to instead use sql_app
+cc603b44dfa6060c113b9d758db85303b2502de6 5cb47fe78feb294d10c70d094a341f6213570481 Anthony Figueroa <afigueroa@eastwest.com> 1781643324 -0700	checkout: moving from feature/adding_and_using_sql_app to development
+5cb47fe78feb294d10c70d094a341f6213570481 5ba1bf62954227cd21c2f95ecb46dae2d5684fcf Anthony Figueroa <afigueroa@eastwest.com> 1781643349 -0700	rebase (start): checkout refs/remotes/origin/development
+5ba1bf62954227cd21c2f95ecb46dae2d5684fcf 5ba1bf62954227cd21c2f95ecb46dae2d5684fcf Anthony Figueroa <afigueroa@eastwest.com> 1781643349 -0700	rebase (finish): returning to refs/heads/development
+5ba1bf62954227cd21c2f95ecb46dae2d5684fcf 5ba1bf62954227cd21c2f95ecb46dae2d5684fcf Anthony Figueroa <afigueroa@eastwest.com> 1795634908 -0800	reset: moving to HEAD
+5ba1bf62954227cd21c2f95ecb46dae2d5684fcf 5ba1bf62954227cd21c2f95ecb46dae2d5684fcf Anthony Figueroa <afigueroa@eastwest.com> 1795634918 -0800	checkout: moving from development to chore/update_and_cleanup
+5ba1bf62954227cd21c2f95ecb46dae2d5684fcf bd2a9dd745b54893794125174ea213196c016405 Anthony Figueroa <afigueroa@eastwest.com> 1795634923 -0800	commit: Update submodule and re-organize python files and delete uneeded files
+bd2a9dd745b54893794125174ea213196c016405 5ba1bf62954227cd21c2f95ecb46dae2d5684fcf Anthony Figueroa <afigueroa@eastwest.com> 1795635004 -0800	checkout: moving from chore/update_and_cleanup to development
+5ba1bf62954227cd21c2f95ecb46dae2d5684fcf 2d8864f4ed2bfc04e43acd572e9af11e49263666 Anthony Figueroa <afigueroa@eastwest.com> 1795635006 -0800	pull --ff-only origin development: Fast-forward
+2d8864f4ed2bfc04e43acd572e9af11e49263666 5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 Anthony Figueroa <afigueroa@eastwest.com> 1795635093 -0800	commit: Adding init file in root
+5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 Anthony Figueroa <afigueroa@eastwest.com> 1795727631 -0800	checkout: moving from development to feature/overhaul_script_for_embedding_and_async
+5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 5a86aa7ff513a9cd203e1b837122fcd690c22959 Anthony Figueroa <afigueroa@eastwest.com> 1795728638 -0800	commit: Added function to create and async client to use in context managers
+5a86aa7ff513a9cd203e1b837122fcd690c22959 93e1d31a6e4ea5bf7c23ee3717e3fae17bfd0c61 Anthony Figueroa <afigueroa@eastwest.com> 1795728807 -0800	commit: Organizing SP models and adding Image class
+93e1d31a6e4ea5bf7c23ee3717e3fae17bfd0c61 918646e79121e44ce10075b46d5fd8d4d4969013 Anthony Figueroa <afigueroa@eastwest.com> 1795728992 -0800	commit: Organized, renamed file and updated to use ORM class
+918646e79121e44ce10075b46d5fd8d4d4969013 d61fd6169cccfa54364748862738c357652780a1 Anthony Figueroa <afigueroa@eastwest.com> 1795729040 -0800	commit: Files renamed, despite them shown as deleted
+d61fd6169cccfa54364748862738c357652780a1 b2efb574f289b1ffc180e54ab30f5427bb6f4dac Anthony Figueroa <afigueroa@eastwest.com> 1795729243 -0800	commit: Updating to only have on function run in main and do it all
+b2efb574f289b1ffc180e54ab30f5427bb6f4dac a6374377f661227257cfc491b3e76d732cd09eaa Anthony Figueroa <afigueroa@eastwest.com> 1795729495 -0800	commit: Updated to be a function which returns async client for context managers
+a6374377f661227257cfc491b3e76d732cd09eaa 6010fa902a314af78182d64731e8b8421e6c9d91 Anthony Figueroa <afigueroa@eastwest.com> 1795729549 -0800	commit: Created models for OpenAI responses and it's relevant api's as methods
+6010fa902a314af78182d64731e8b8421e6c9d91 f008681e169ff434e14824d4383951a9329485eb Anthony Figueroa <afigueroa@eastwest.com> 1795729986 -0800	commit: Updating submodule and python modules
