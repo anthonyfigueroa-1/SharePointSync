@@ -55,6 +55,9 @@ async def sync_sharepoint_files() -> None:
             client, drive_id=drive_id, files=files
         )
 
+    for file in files:
+        file.group_id = settings.group_id
+
     async with asyncio.TaskGroup() as tg:
         task_results = [
             tg.create_task(file.add_or_update_to_database()) for file in files

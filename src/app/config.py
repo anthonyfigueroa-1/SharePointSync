@@ -10,9 +10,6 @@ class Settings(BaseSettings):
     )
 
     openai_key: SecretStr
-    docx_instructions: FilePath
-
-    process_filetypes: list[str]
 
     tenant_id: SecretStr
 
