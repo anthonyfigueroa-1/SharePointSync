@@ -278,7 +278,7 @@ async def process_document_images(
     async with get_async_db() as db:
         await db.execute(
             delete(SharePointSolutionDocImage).where(
-                SharePointSolutionDocImage.id.in_(document_ids_being_updated)
+                SharePointSolutionDocImage.article_id.in_(document_ids_being_updated)
             )
         )
 
