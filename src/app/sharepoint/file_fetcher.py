@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 import httpx
-from azure.identity import InteractiveBrowserCredential
+from azure.identity.aio import ClientSecretCredential
 from loguru import logger
 from sql_app.database import get_async_db
 from sql_app.models import SharePointSolutionDoc
@@ -18,7 +18,7 @@ from app.sharepoint.models import Folder, Image
 
 
 async def sync_sharepoint_files() -> None:
-    bearer_token = get_az_token()
+    bearer_token = await get_az_token()
 
     async with create_sharepoint_client(bearer_token) as client:
         site_id = await get_site_id(client)
@@ -96,23 +96,26 @@ async def check_if_file_requires_updating(
         ).scalar_one_or_none()
 
         if not local_file:
-            return SharePointSolutionDoc
+            return file
 
         if file.last_modified > local_file.last_modified:
-            return SharePointSolutionDoc
+            return file
 
         return None
 
 
-def get_az_token() -> str:
+async def get_az_token() -> str:
     token = check_old_token()
 
     if not token:
         scope = "https://graph.microsoft.com/.default"
-        tenant_id = settings.tenant_id.get_secret_value()
-        client = InteractiveBrowserCredential(tenant=tenant_id)
+        client = ClientSecretCredential(
+            tenant_id=settings.tenant_id.get_secret_value(),
+            client_id=settings.client_id.get_secret_value(),
+            client_secret=settings.secret_id_value.get_secret_value()
+        )
 
-        response = client.get_token(scope)
+        response = await client.get_token(scope)
 
         token = response.token
         expires = response.expires_on
