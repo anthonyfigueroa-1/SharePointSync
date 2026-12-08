@@ -68,7 +68,7 @@ class Image(BaseModel):
         supported_extension_types = ["png", "jpg", "jpeg", "gif", "webp"]
         supported_types_string = "|".join(supported_extension_types)
 
-        match = re.search(rf"\.({supported_types_string})", self.name)
+        match = re.search(rf"\.({supported_types_string})", self.name.lower())
 
         if match:
             return match.group(1)
