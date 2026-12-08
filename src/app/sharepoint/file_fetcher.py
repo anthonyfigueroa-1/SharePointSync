@@ -136,14 +136,14 @@ async def get_site_id(client: httpx.AsyncClient) -> str | None:
             logger.error(
                 f"Timeout while getting site ID for SharePoint site {settings.sharepoint_site_name}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         except httpx.HTTPStatusError:
             logger.error(
                 f"HTTP error {response.status_code} | When getting site id for SharePoint Site {settings.sharepoint_site_name}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         if response.is_success:
@@ -170,14 +170,14 @@ async def get_drive_id(client: httpx.AsyncClient, site_id: str) -> str | None:
             logger.error(
                 f"A timeout error occured when getting drive id for SharePoint Site {settings.sharepoint_site_name} | Site ID: {site_id}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         except httpx.HTTPStatusError:
             logger.error(
                 f"HTTP error {response.status_code} | When getting drive ID for SharePoint Site {settings.sharepoint_site_name} | Site ID: {site_id}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         if response.is_success:
@@ -208,14 +208,14 @@ async def get_root_children(
             logger.error(
                 f"A timeout error occured when getting file info for SharePoint Site {settings.sharepoint_site_name} | Drive ID: {drive_id}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         except httpx.HTTPStatusError:
             logger.error(
                 f"HTTP error {response.status_code} | When getting root children for SharePoint site {settings.sharepoint_site_name} | Drive ID: {drive_id}"
             )
-            asyncio.sleep(5)
+            await asyncio.sleep(5)
             continue
 
         if response.is_success:

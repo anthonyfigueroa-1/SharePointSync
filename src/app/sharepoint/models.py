@@ -34,14 +34,14 @@ class Folder(BaseModel):
                 logger.error(
                     f"Timeout while getting children for SharePoint site {settings.sharepoint_site_name} | Drive ID: {drive_id} | Folder Name: {self.name} | Folder ID: {self.id}"
                 )
-                asyncio.sleep(5)
+                await asyncio.sleep(5)
                 continue
 
             except httpx.HTTPStatusError:
                 logger.error(
                     f"HTTP error {response.status_code} | When getting children for SharePoint site {settings.sharepoint_site_name} | Drive ID: {drive_id} | Folder Name: {self.name} | Folder ID: {self.id}"
                 )
-                asyncio.sleep(5)
+                await asyncio.sleep(5)
                 continue
 
             if response.is_success:
