@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app.ai.processing import process_documents
 from app.config import settings
 from app.httpx_client import create_sharepoint_client
-from app.refresh import refresh_by_sharepoint_id
+from app.refresh import refresh_by_sharepoint_article_id
 from app.sharepoint.models import Folder, Image
 
 
@@ -88,7 +88,7 @@ async def sync_sharepoint_files() -> None:
 
     files = []
 
-    files = await refresh_by_sharepoint_id(file_ids)
+    files = await refresh_by_sharepoint_article_id(file_ids)
 
     sharepoint_ids = {file.sharepoint_id for file in files}
 
