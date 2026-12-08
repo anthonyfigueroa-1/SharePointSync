@@ -73,6 +73,18 @@ async def process_document_descriptions(
                 client, text=paragraph
             )
 
+            if not paragraph_embedding:
+                logger.error(
+                    f"Failed to create description embedding for SharePoint document ID#{article.id} for text chunk {chunk_id}"
+                )
+                return
+
+            if not paragraph_embedding.embedding:
+                logger.error(
+                    f"Description embedding is empty for SharePoint document ID#{article.id} for text chunk {chunk_id}"
+                )
+                return
+
             if not article_embedding:
                 article_embedding = SharePointSolutionDocEmbedding(
                     article_id=article.id,
@@ -106,7 +118,7 @@ async def process_document_descriptions(
             text_to_embed = []
 
             if not article.content_text:
-                return
+                continue
 
             # I think it just makes more sense to delete all description embeddings prior to processing. To avoid stale stuff.
             async with get_async_db() as db:
