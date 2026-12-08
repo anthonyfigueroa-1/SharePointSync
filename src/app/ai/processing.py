@@ -108,6 +108,22 @@ async def process_document_descriptions(
             if not article.content_text:
                 return
 
+            # I think it just makes more sense to delete all description embeddings prior to processing. To avoid stale stuff.
+            async with get_async_db() as db:
+                await db.execute(
+                    delete(SharePointSolutionDocEmbedding)
+                    .where(and_(
+                        SharePointSolutionDocEmbedding.article_id == article.id,
+                        SharePointSolutionDocEmbedding.source == "description"
+                    ))
+                )
+
+                await db.commit()
+
+                logger.info(
+                    f"Deleted existing description embeddings for SharePoint document ID#{article.id}"
+                )
+
             for text in re.finditer(re_case, article.content_text):
                 text_to_embed.append(text.group(0))
                 paragraph = "\n".join(text_to_embed)
