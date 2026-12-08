@@ -122,21 +122,15 @@ async def check_if_file_requires_updating(
 
 
 async def get_az_token() -> str:
-    token = check_old_token()
+    scope = "https://graph.microsoft.com/.default"
+    async with ClientSecretCredential(
+        tenant_id=settings.tenant_id.get_secret_value(),
+        client_id=settings.client_id.get_secret_value(),
+        client_secret=settings.secret_id_value.get_secret_value()
+    ) as client:
+        response = await client.get_token(scope)
 
-    if not token:
-        scope = "https://graph.microsoft.com/.default"
-        async with ClientSecretCredential(
-            tenant_id=settings.tenant_id.get_secret_value(),
-            client_id=settings.client_id.get_secret_value(),
-            client_secret=settings.secret_id_value.get_secret_value()
-        ) as client:
-            response = await client.get_token(scope)
-
-        token = response.token
-        expires = response.expires_on
-
-        save_new_token(token, expires)
+    token = response.token
 
     return token
 
@@ -348,28 +342,3 @@ async def get_file_contents(
             image_models.append(Image.model_validate(image))
 
     return image_models
-
-
-def check_old_token() -> str | None:
-    try:
-        with Path.open("./mstoken.json", "r") as file:
-            info = json.load(file)
-
-    except FileNotFoundError:
-        return None
-
-    now = int(time.time())
-
-    expires = info.get("expires")
-
-    if expires < now:
-        return None
-
-    return info.get("token")
-
-
-def save_new_token(token: str, expires: int) -> None:
-    payload = {"token": token, "expires": expires}
-
-    with Path.open("./mstoken.json", "w") as file:
-        json.dump(payload, file, indent=4)
