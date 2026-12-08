@@ -5,3 +5,4 @@ __pycache__/
 *.env
 mstoken.json
 alembic/versions/*
+.git-old

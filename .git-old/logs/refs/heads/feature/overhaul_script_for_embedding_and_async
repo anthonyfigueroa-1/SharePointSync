@@ -1,9 +1,0 @@
-0000000000000000000000000000000000000000 5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 Anthony Figueroa <afigueroa@eastwest.com> 1795727631 -0800	branch: Created from HEAD
-5e20f94d4e3da6ef784d48092a8a3fb337ad61d8 5a86aa7ff513a9cd203e1b837122fcd690c22959 Anthony Figueroa <afigueroa@eastwest.com> 1795728638 -0800	commit: Added function to create and async client to use in context managers
-5a86aa7ff513a9cd203e1b837122fcd690c22959 93e1d31a6e4ea5bf7c23ee3717e3fae17bfd0c61 Anthony Figueroa <afigueroa@eastwest.com> 1795728807 -0800	commit: Organizing SP models and adding Image class
-93e1d31a6e4ea5bf7c23ee3717e3fae17bfd0c61 918646e79121e44ce10075b46d5fd8d4d4969013 Anthony Figueroa <afigueroa@eastwest.com> 1795728992 -0800	commit: Organized, renamed file and updated to use ORM class
-918646e79121e44ce10075b46d5fd8d4d4969013 d61fd6169cccfa54364748862738c357652780a1 Anthony Figueroa <afigueroa@eastwest.com> 1795729040 -0800	commit: Files renamed, despite them shown as deleted
-d61fd6169cccfa54364748862738c357652780a1 b2efb574f289b1ffc180e54ab30f5427bb6f4dac Anthony Figueroa <afigueroa@eastwest.com> 1795729243 -0800	commit: Updating to only have on function run in main and do it all
-b2efb574f289b1ffc180e54ab30f5427bb6f4dac a6374377f661227257cfc491b3e76d732cd09eaa Anthony Figueroa <afigueroa@eastwest.com> 1795729495 -0800	commit: Updated to be a function which returns async client for context managers
-a6374377f661227257cfc491b3e76d732cd09eaa 6010fa902a314af78182d64731e8b8421e6c9d91 Anthony Figueroa <afigueroa@eastwest.com> 1795729549 -0800	commit: Created models for OpenAI responses and it's relevant api's as methods
-6010fa902a314af78182d64731e8b8421e6c9d91 f008681e169ff434e14824d4383951a9329485eb Anthony Figueroa <afigueroa@eastwest.com> 1795729986 -0800	commit: Updating submodule and python modules
