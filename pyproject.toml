@@ -9,6 +9,7 @@ description = "Script to help with syncing documents in SharePoint to a Postgres
 requires-python = ">=3.14"
 readme = "README.md"
 dependencies = [
+    "aiohttp>=3.14.5",
     "alembic>=1.18.4",
     "azure-identity>=1.25.3",
     "httpx>=0.28.1",
@@ -20,7 +21,7 @@ dependencies = [
     "pypdf[image]>=6.10.2",
     "python-docx>=1.2.0",
     "sql-app",
-    "sqlalchemy>=2.0.49",
+    "sqlalchemy[asyncio]>=2.0.49",
 ]
 
 [tool.uv.build-backend]

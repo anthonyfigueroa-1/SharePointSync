@@ -1,6 +1,6 @@
 from zoneinfo import ZoneInfo
 
-from pydantic import FilePath, SecretStr
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,11 +10,11 @@ class Settings(BaseSettings):
     )
 
     openai_key: SecretStr
-    docx_instructions: FilePath
-
-    process_filetypes: list[str]
 
     tenant_id: SecretStr
+    client_id: SecretStr
+    object_id: SecretStr
+    secret_id_value: SecretStr
 
     group_id: int
 
