@@ -22,8 +22,25 @@ async def sync_sharepoint_files() -> None:
 
     async with create_sharepoint_client(bearer_token) as client:
         site_id = await get_site_id(client)
+        if not site_id:
+            logger.error(
+                f"Failed to get site ID for SharePoint site {settings.sharepoint_site_name}"
+            )
+            return
+
         drive_id = await get_drive_id(client, site_id=site_id)
+        if not drive_id:
+            logger.error(
+                f"Failed to get drive ID for SharePoint site {settings.sharepoint_site_name}"
+            )
+            return
+
         root_children = await get_root_children(client, drive_id=drive_id)
+        if not root_children:
+            logger.warning(
+                f"No root children found for SharePoint site {settings.sharepoint_site_name}. Nothing to sync."
+            )
+            return
 
         files = await grab_all_files(
             client, drive_id=drive_id, root_children=root_children
