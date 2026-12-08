@@ -58,7 +58,7 @@ async def sync_sharepoint_files() -> None:
             ]
 
         files = [
-            task.result() for task in task_results if task.result() is not None
+            result for task in task_results if (result := task.result()) is not None
         ]
 
         if not files:
@@ -81,9 +81,9 @@ async def sync_sharepoint_files() -> None:
         ]
 
     file_ids = [
-        file_id.result()
+        result
         for file_id in task_results
-        if file_id.result() is not None
+        if (result := file_id.result()) is not None
     ]
 
     files = []
