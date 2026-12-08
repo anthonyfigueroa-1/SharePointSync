@@ -109,13 +109,12 @@ async def get_az_token() -> str:
 
     if not token:
         scope = "https://graph.microsoft.com/.default"
-        client = ClientSecretCredential(
+        async with ClientSecretCredential(
             tenant_id=settings.tenant_id.get_secret_value(),
             client_id=settings.client_id.get_secret_value(),
             client_secret=settings.secret_id_value.get_secret_value()
-        )
-
-        response = await client.get_token(scope)
+        ) as client:
+            response = await client.get_token(scope)
 
         token = response.token
         expires = response.expires_on
